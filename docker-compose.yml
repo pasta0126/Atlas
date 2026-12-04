@@ -19,16 +19,6 @@ services:
       - "traefik.http.routers.atlas.tls.certresolver=le"
       - "traefik.http.routers.atlas.tls.domains[0].main=atlas.noverso.es"
       - "traefik.http.routers.atlas.service=atlas"
-      # Dominio antiguo: solo redirige a atlas.noverso.es (302 mientras dura la migración;
-      # el router se mantiene para que su certificado se siga renovando).
-      - "traefik.http.routers.atlas-old.rule=Host(`atlas.northernarchive.com`)"
-      - "traefik.http.routers.atlas-old.entrypoints=websecure"
-      - "traefik.http.routers.atlas-old.tls.certresolver=le"
-      - "traefik.http.routers.atlas-old.middlewares=atlas-to-noverso"
-      - "traefik.http.routers.atlas-old.service=atlas"
-      - "traefik.http.middlewares.atlas-to-noverso.redirectregex.regex=^https?://atlas\\.northernarchive\\.com/(.*)"
-      - "traefik.http.middlewares.atlas-to-noverso.redirectregex.replacement=https://atlas.noverso.es/$${1}"
-      - "traefik.http.middlewares.atlas-to-noverso.redirectregex.permanent=false"
       - "traefik.http.services.atlas.loadbalancer.server.port=3000"
 
 networks:
