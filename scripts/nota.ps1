@@ -18,7 +18,7 @@ param(
 begin { $lineas = @() }
 process { if ($Texto) { $lineas += $Texto } }
 end {
-  $url = if ($env:ATLAS_URL) { $env:ATLAS_URL } else { "https://atlas.northernarchive.com" }
+  $url = if ($env:ATLAS_URL) { $env:ATLAS_URL } else { "https://atlas.noverso.es" }
   $token = $env:ATLAS_TOKEN
   if (-not $token) {
     Write-Error "Falta ATLAS_TOKEN. Configúralo con: [Environment]::SetEnvironmentVariable('ATLAS_TOKEN', '<token>', 'User') y abre otra consola."
